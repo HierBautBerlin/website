@@ -3,7 +3,7 @@ import type {
   ExpressionSpecification, FilterSpecification, MapGeoJSONFeature, MapLayerMouseEvent,
 } from 'maplibre-gl';
 import { ViewHook } from 'phoenix_live_view';
-import { MAP_STYLE } from './mapStyle';
+import { darkMode, followColorScheme } from './mapStyle';
 import { showWebglHint, webglSupported } from './mapSupport';
 import { storeListFilters, type ListFilters, storeMapPosition } from './storage';
 import { updateFeedLink } from './navigation';
@@ -40,8 +40,18 @@ const NO_ITEM: FilterSpecification = ['==', ['get', 'item_id'], -1];
 
 const drawFilter = (...draws: string[]): FilterSpecification => ['in', ['get', 'draw'], ['literal', draws]];
 
+// The item that is hovered in the list: black on the light map, white on the dark one
+const highlightColor = (dark: boolean) => (dark ? '#ffffff' : '#000000');
+
+const highlightPaint = (dark: boolean) => ({
+  'highlight-lines': { 'line-color': highlightColor(dark) },
+  'highlight-circles': { 'circle-stroke-color': highlightColor(dark) },
+});
+
 export default class InteractiveMap extends ViewHook {
   map!: maplibregl.Map;
+
+  stopFollowingColorScheme?: () => void;
 
   viewportTimeout?: number;
 
@@ -62,13 +72,13 @@ export default class InteractiveMap extends ViewHook {
 
     this.map = new maplibregl.Map({
       container: mapElement,
-      style: MAP_STYLE,
       center: [numberOr(data.positionLng, DEFAULT_CENTER.lng), numberOr(data.positionLat, DEFAULT_CENTER.lat)],
       zoom: numberOr(data.positionZoom, DEFAULT_CENTER.zoom),
       dragRotate: false,
       pitchWithRotate: false,
     });
     this.map.touchZoomRotate.disableRotation();
+    this.stopFollowingColorScheme = followColorScheme(this.map, { sources: ['items'], paint: highlightPaint });
     this.updatePadding();
 
     const centerMarkerElement = document.createElement('div');
@@ -157,6 +167,7 @@ export default class InteractiveMap extends ViewHook {
     window.removeEventListener('resize', this.onResize);
     window.removeEventListener(FLY_TO_EVENT, this.onFlyTo);
     window.clearTimeout(this.viewportTimeout);
+    this.stopFollowingColorScheme?.();
     this.map?.remove();
   }
 
@@ -227,7 +238,7 @@ export default class InteractiveMap extends ViewHook {
       source: 'items',
       'source-layer': 'items',
       filter: NO_ITEM,
-      paint: { 'line-color': '#000000', 'line-width': 3 },
+      paint: { 'line-color': highlightColor(darkMode()), 'line-width': 3 },
     });
 
     map.addLayer({
@@ -240,7 +251,7 @@ export default class InteractiveMap extends ViewHook {
         'circle-color': ['get', 'color'],
         'circle-radius': 12,
         'circle-stroke-width': 3,
-        'circle-stroke-color': '#000000',
+        'circle-stroke-color': highlightColor(darkMode()),
       },
     });
 

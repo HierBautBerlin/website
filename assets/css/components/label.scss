@@ -1,6 +1,6 @@
 .label {
-  border: 1px solid #6f6f6f;
-  background-color: #efefef;
+  border: 1px solid var(--label-border-color);
+  background-color: var(--label-bg-color);
   padding: 0.2em 0.5em;
   border-radius: 4px;
   font-size: 0.8em;

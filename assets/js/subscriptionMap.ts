@@ -1,7 +1,7 @@
 import * as maplibregl from 'maplibre-gl';
 import { ViewHook } from 'phoenix_live_view';
 import circle from '@turf/circle';
-import { MAP_STYLE } from './mapStyle';
+import { followColorScheme } from './mapStyle';
 import { webglSupported } from './mapSupport';
 
 // A map with the radius of a subscription, the circle follows the radius select.
@@ -20,11 +20,11 @@ const mountSubscriptionMap = (el: HTMLElement) => {
 
   const map = new maplibregl.Map({
     container,
-    style: MAP_STYLE,
     center: [lng, lat],
     zoom: 14,
     attributionControl: { compact: true },
   });
+  const stopFollowingColorScheme = followColorScheme(map, { sources: ['radius'] });
 
   const paintRadius = () => {
     const radiusCircle = circle([lng, lat], radius / 1000, { steps: 80, units: 'kilometers' });
@@ -61,6 +61,7 @@ const mountSubscriptionMap = (el: HTMLElement) => {
 
   return () => {
     radiusSelect?.removeEventListener('change', onRadiusChange);
+    stopFollowingColorScheme();
     map.remove();
   };
 };

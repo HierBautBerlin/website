@@ -18,7 +18,7 @@
   list-style: none;
   padding-top: 1.5rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid #c4c4c4;
+  border-bottom: 1px solid var(--item-divider-color);
    
   &:first-of-type {
     padding-top: 0;

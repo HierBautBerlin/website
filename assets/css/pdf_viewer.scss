@@ -1,20 +1,37 @@
 // The PDF page, only loaded there (lib/hierbautberlin_web/controllers/view_pdf_html/show.html.heex).
 // The styles of the PDF.js viewer first, the rest overrides them.
 @import 'pdfjs-dist/web/pdf_viewer';
+@import 'dark_mode';
 
-$pdf-stage: #eceef1;
-$pdf-line: #d9dce1;
-$pdf-muted: #5c6068;
-// 4.5:1 on white, the green of the site is too light for a focus ring
-$pdf-focus: #1f7a5f;
 $pdf-touch: 4.4rem;
 
+// the colors of the site (--bg-color, --text-color, ...) come from app.css
 :root {
-  // PDF.js switches to dark form controls in dark mode, the site is light
-  color-scheme: light;
-  --focus-outline-color: #{$pdf-focus};
+  --pdf-stage: #eceef1;
+  --pdf-line: #d9dce1;
+  --pdf-muted: #5c6068;
+  // 4.5:1 on white, the green of the site is too light for a focus ring
+  --pdf-focus: #1f7a5f;
+  --pdf-hover: rgba(0, 0, 0, 0.06);
+  --pdf-active: rgba(0, 0, 0, 0.12);
+  --pdf-controls-bg: rgba(255, 255, 255, 0.94);
+
+  --focus-outline-color: var(--pdf-focus);
   --page-margin: 1.6rem auto;
   --page-border: none;
+}
+
+// the pages stay white, the stage is darker than the bar so they stand out
+@include dark-mode {
+  :root {
+    --pdf-stage: #101214;
+    --pdf-line: #33373c;
+    --pdf-muted: #a7acb2;
+    --pdf-focus: #4dbc9a;
+    --pdf-hover: rgba(255, 255, 255, 0.08);
+    --pdf-active: rgba(255, 255, 255, 0.14);
+    --pdf-controls-bg: rgba(27, 29, 32, 0.94);
+  }
 }
 
 .full-width-container {
@@ -42,7 +59,7 @@ $pdf-touch: 4.4rem;
   gap: 1.6rem;
   padding: 1rem 2rem;
   background-color: var(--bg-color);
-  border-bottom: 1px solid $pdf-line;
+  border-bottom: 1px solid var(--pdf-line);
 }
 
 .pdf--titles {
@@ -65,7 +82,7 @@ $pdf-touch: 4.4rem;
   margin: 0.2rem 0 0;
   font-size: 1.4rem;
   line-height: 1.4;
-  color: $pdf-muted;
+  color: var(--pdf-muted);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -102,16 +119,16 @@ $pdf-touch: 4.4rem;
   &:hover,
   &:focus {
     color: var(--text-color);
-    background-color: rgba(0, 0, 0, 0.06);
+    background-color: var(--pdf-hover);
     border-color: transparent;
   }
 
   &:active {
-    background-color: rgba(0, 0, 0, 0.12);
+    background-color: var(--pdf-active);
   }
 
   &:focus-visible {
-    outline: 3px solid $pdf-focus;
+    outline: 3px solid var(--pdf-focus);
     outline-offset: 2px;
   }
 
@@ -123,11 +140,11 @@ $pdf-touch: 4.4rem;
 }
 
 .pdf--download {
-  border-color: #b9b9b9;
+  border-color: var(--control-border-color);
 
   &:hover,
   &:focus {
-    border-color: #5f5f5f;
+    border-color: var(--control-border-hover-color);
   }
 }
 
@@ -156,7 +173,7 @@ $pdf-touch: 4.4rem;
   position: relative;
   flex: 1;
   min-height: 0;
-  background-color: $pdf-stage;
+  background-color: var(--pdf-stage);
 }
 
 // PDF.js needs an absolutely positioned container
@@ -169,7 +186,7 @@ $pdf-touch: 4.4rem;
   overscroll-behavior: contain;
 
   &:focus-visible {
-    outline: 3px solid $pdf-focus;
+    outline: 3px solid var(--pdf-focus);
     outline-offset: -3px;
   }
 }
@@ -201,7 +218,7 @@ $pdf-touch: 4.4rem;
   gap: 1.2rem;
   padding: 2rem;
   font-size: 1.5rem;
-  color: $pdf-muted;
+  color: var(--pdf-muted);
   text-align: center;
 
   p {
@@ -211,14 +228,14 @@ $pdf-touch: 4.4rem;
 
 .pdf--message-error {
   color: var(--text-color);
-  background-color: $pdf-stage;
+  background-color: var(--pdf-stage);
 }
 
 .pdf--spinner {
   width: 3.2rem;
   height: 3.2rem;
-  border: 3px solid $pdf-line;
-  border-top-color: $pdf-focus;
+  border: 3px solid var(--pdf-line);
+  border-top-color: var(--pdf-focus);
   border-radius: 50%;
   animation: pdf-spin 0.8s linear infinite;
 }
@@ -241,9 +258,9 @@ $pdf-touch: 4.4rem;
   gap: 0.2rem;
   max-width: calc(100% - 2rem);
   padding: 0.4rem;
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: var(--pdf-controls-bg);
   backdrop-filter: blur(8px);
-  border: 1px solid $pdf-line;
+  border: 1px solid var(--pdf-line);
   border-radius: 999px;
   box-shadow: 0 2px 6px rgba(20, 24, 31, 0.08), 0 8px 24px rgba(20, 24, 31, 0.14);
 }
@@ -259,12 +276,12 @@ $pdf-touch: 4.4rem;
   text-align: center;
   color: var(--text-color);
   background-color: var(--bg-color);
-  border: 1px solid #b9b9b9;
+  border: 1px solid var(--control-border-color);
   border-radius: 0.8rem;
 
   &:focus {
-    border-color: $pdf-focus;
-    outline: 2px solid $pdf-focus;
+    border-color: var(--pdf-focus);
+    outline: 2px solid var(--pdf-focus);
     outline-offset: 0;
   }
 }
@@ -273,7 +290,7 @@ $pdf-touch: 4.4rem;
   padding-right: 0.4rem;
   font-size: 1.5rem;
   font-variant-numeric: tabular-nums;
-  color: $pdf-muted;
+  color: var(--pdf-muted);
   white-space: nowrap;
 }
 
@@ -281,7 +298,7 @@ $pdf-touch: 4.4rem;
   width: 1px;
   height: 2.4rem;
   margin: 0 0.4rem;
-  background-color: $pdf-line;
+  background-color: var(--pdf-line);
 }
 
 .pdf--zoom {
@@ -292,7 +309,7 @@ $pdf-touch: 4.4rem;
   // at the default size there is nothing to reset, but the size stays readable
   &[aria-disabled="true"] {
     opacity: 1;
-    color: $pdf-muted;
+    color: var(--pdf-muted);
   }
 }
 

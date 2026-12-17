@@ -54,3 +54,13 @@ footer {
     display: none;
   }
 }
+
+@include dark-mode {
+  // the logos have dark text on a transparent background, on a light plate they
+  // keep their colors
+  .footer-logo {
+    padding: 0.4rem;
+    background-color: #fff;
+    border-radius: 4px;
+  }
+}
