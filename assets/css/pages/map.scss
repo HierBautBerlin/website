@@ -826,6 +826,17 @@ $header-height: 4rem;
     max-height: calc(45% - 4rem);
   }
 
+  // The attribution (i) of MapLibre sits just above the list instead of below
+  // it, and moves with the list when it is collapsed or expanded
+  .map--container .maplibregl-ctrl-bottom-right {
+    bottom: 55%;
+    transition: bottom 0.35s ease;
+  }
+
+  .map--page:has(.map--item-list-wrapper-collapsed) .map--container .maplibregl-ctrl-bottom-right {
+    // the wrapper ends 1em (its font size, 1.6rem) above the bottom
+    bottom: calc(1.6rem + #{$list-toolbar-height});
+  }
 
 }
 
