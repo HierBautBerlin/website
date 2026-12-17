@@ -18,7 +18,7 @@
 }
 
 .phx-modal-inner {
-  background-color: white;
+  background-color: var(--raised-bg-color);
   padding: 2rem;
   z-index: 402;
   min-width: 60rem;
@@ -55,7 +55,7 @@
 
 .phx-modal-close:hover,
 .phx-modal-close:focus {
-  color: black;
+  color: var(--text-color);
   text-decoration: none;
   cursor: pointer;
   background-color: transparent;
@@ -93,5 +93,15 @@
 
   .phx-modal-content {
     padding: 2rem 1.6rem;
+  }
+}
+
+@include dark-mode {
+  .phx-modal {
+    background-color: rgba(0, 0, 0, 0.6);
+  }
+
+  .phx-modal-inner {
+    border: 1px solid var(--raised-border-color);
   }
 }

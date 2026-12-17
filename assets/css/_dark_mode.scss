@@ -1,0 +1,8 @@
+// Styles for dark mode. The site follows the setting of the operating system,
+// the maps switch with it (followColorScheme in assets/js/mapStyle.ts). Only a mixin, no CSS output, so
+// pdf_viewer.scss can use it as well.
+@mixin dark-mode {
+  @media (prefers-color-scheme: dark) {
+    @content;
+  }
+}

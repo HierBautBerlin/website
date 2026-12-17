@@ -15,7 +15,17 @@
 body {
   margin: 0;
   font-family: "Inter", "Helvetica Neue", "Helvetica", "Arial", sans-serif;
-  color: var(--text-color)
+  color: var(--text-color);
+  background-color: var(--bg-color);
+}
+
+// the link colors of milligram, as variables for dark mode
+a {
+  color: var(--link-color);
+}
+a:focus,
+a:hover {
+  color: var(--link-hover-color);
 }
 
 html {
@@ -99,6 +109,40 @@ body.full-width {
   color: #a94442;
   display: block;
   margin: -1rem 0 2rem;
+}
+
+@include dark-mode {
+  .alert-info {
+    color: #9fd3ec;
+    background-color: #12303d;
+    border-color: #1f4d61;
+  }
+  .alert-warning {
+    color: #f0d48a;
+    background-color: #352c14;
+    border-color: #57481f;
+  }
+  .alert-danger {
+    color: #f2aaa8;
+    background-color: #3b1d1d;
+    border-color: #5e2d2d;
+  }
+  .invalid-feedback {
+    color: #f2aaa8;
+  }
+
+  // the light gray border of milligram is too bright on the dark background
+  input[type='email'],
+  input[type='number'],
+  input[type='password'],
+  input[type='search'],
+  input[type='tel'],
+  input[type='text'],
+  input[type='url'],
+  textarea,
+  select {
+    border-color: var(--control-border-color);
+  }
 }
 
 /** Prevent zoom on ios if clicking in input fields */

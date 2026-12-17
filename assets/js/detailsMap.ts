@@ -1,7 +1,7 @@
 import * as maplibregl from 'maplibre-gl';
 import type { FilterSpecification } from 'maplibre-gl';
 import { ViewHook } from 'phoenix_live_view';
-import { MAP_STYLE } from './mapStyle';
+import { followColorScheme } from './mapStyle';
 import { webglSupported } from './mapSupport';
 
 type Position = [number, number];
@@ -32,6 +32,8 @@ const drawn = (draw: string): FilterSpecification => ['==', ['get', 'draw'], dra
 export default class DetailsMap extends ViewHook {
   map?: maplibregl.Map;
 
+  stopFollowingColorScheme?: () => void;
+
   mounted() {
     let shape: Shape | null = null;
     try {
@@ -54,7 +56,6 @@ export default class DetailsMap extends ViewHook {
 
     this.map = new maplibregl.Map({
       container: this.el,
-      style: MAP_STYLE,
       bounds,
       fitBoundsOptions: { padding: 40, maxZoom: 15 },
       scrollZoom: false,
@@ -63,6 +64,7 @@ export default class DetailsMap extends ViewHook {
       attributionControl: { compact: true },
     });
     this.map.touchZoomRotate.disableRotation();
+    this.stopFollowingColorScheme = followColorScheme(this.map, { sources: ['details-shape'] });
     this.map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
     const data = shape;
@@ -115,6 +117,7 @@ export default class DetailsMap extends ViewHook {
   }
 
   destroyed() {
+    this.stopFollowingColorScheme?.();
     this.map?.remove();
   }
 }
