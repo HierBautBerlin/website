@@ -76,7 +76,13 @@ defmodule Hierbautberlin.MixProject do
       {:bugsnag, "~> 3.0"},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:csv, "~> 3.2"},
-      {:dart_sass, "~> 0.7", runtime: Mix.env() == :dev},
+      # 0.8.0 can't download sass since GitHub sends a longer certificate chain.
+      # Back to hex ("~> 0.8") once a release contains
+      # https://github.com/CargoSense/dart_sass/pull/70
+      {:dart_sass,
+       github: "eduardodeoh/dart_sass",
+       ref: "c76bbe0d0cd96f15ef0890db0d78697bed16c3fa",
+       runtime: Mix.env() == :dev},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
       {:ecto_psql_extras, "~> 0.8"},
       {:ecto_sql, "~> 3.12"},
